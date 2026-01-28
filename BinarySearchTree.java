@@ -1,3 +1,12 @@
+/* 
+ * Author: Mahika Mahapatra 
+ * Email: mmahapatra2@wisc.edu 
+ * Assignment: Program 1
+ * Course: Compsci300 Date: 1/26/2025
+ * Citations: NA- (Worked on by myself)
+ */
+
+
 /**
  * This is a class for a Binary Search Tree
  * that maintains elements in sorted order using their natural ordering. 
@@ -95,7 +104,7 @@ public class BinarySearchTree<T extends Comparable<T>> implements SortedCollecti
       if (node == null) {
          return false;
       }
-      int compareResult = find.compareTo(node.getData());
+      int compareResult = find.compareTo(node.getData()); //stores result after comparison as int 
       if (compareResult == 0) {
          return true;
       }
@@ -134,7 +143,7 @@ public class BinarySearchTree<T extends Comparable<T>> implements SortedCollecti
     * @return true if the collection contains 0 values, false otherwise
     */
    public boolean isEmpty() {
-      if (root == null) {
+      if (root == null) { //if root is null, BST is empty (used in clear method)
          return true;
       } else {
          return false;
@@ -162,10 +171,15 @@ public class BinarySearchTree<T extends Comparable<T>> implements SortedCollecti
         bst.insert(20); // left leaf
         bst.insert(40); // interior leaf
         bst.insert(80); // right leaf
+        // checks if size is correct
         if (bst.size() != 6) {
          return false;
-        } // checks if size is correct
-        if (!bst.contains(50) || !bst.contains(20) || !bst.contains(80) || !bst.contains(40)) return false;
+        } 
+        //look for some values (node, left leaf, right leaf and inner leaf)
+        if (!bst.contains(50) || !bst.contains(20) || !bst.contains(80) || !bst.contains(40)){
+         return false;
+        } 
+        // 100 should not be in the BST (random value)
         if (bst.contains(100)) {
          return false;
         }
@@ -194,6 +208,17 @@ public class BinarySearchTree<T extends Comparable<T>> implements SortedCollecti
         if (bst2.size() != 0) {
          return false;
         }
+        if (bst2.root != null) { 
+         return false;
+        } 
+
+        bst2.insert(58); //check to make sure you can reuse BST after cleared
+        bst2.insert(37);
+        if (bst2.size() != 2) {
+         return false;
+        }
+         
+        
       //skewed BST
       BinarySearchTree<Integer> bstSkew = new BinarySearchTree<>();
         bstSkew.insert(1);
@@ -208,6 +233,18 @@ public class BinarySearchTree<T extends Comparable<T>> implements SortedCollecti
         if (bstSkew.size() != 0) {
          return false;
         }
+
+        if (bstSkew.root != null) {
+         return false;
+        }
+
+        bstSkew.insert(1);
+        bstSkew.insert(2);
+        bstSkew.insert(3); 
+        if (bstSkew.size() != 3) {
+         return false;
+        }
+
       //BST with string values
       BinarySearchTree<String> bst3 = new BinarySearchTree<>();
         bst3.insert("Apple");
@@ -223,6 +260,17 @@ public class BinarySearchTree<T extends Comparable<T>> implements SortedCollecti
          if (bst3.size() != 0) {
          return false;
          }
+         if (bst3.root != null) {
+         return false;
+        }
+
+        bst3.insert("Apple");
+        bst3.insert("Cat");
+        bst3.insert("Bro");
+        if (bst3.size() != 3) {
+         return false;
+         }
+
         return true;
     }
 
@@ -294,6 +342,6 @@ public class BinarySearchTree<T extends Comparable<T>> implements SortedCollecti
 
     }
 
-    }
+}
 
 
